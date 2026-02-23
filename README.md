@@ -43,7 +43,7 @@ Users should be able to:
 
 ### 🔗 Links
 
-- **Live Site URL:** your-live-link-here
+- **Live Site URL:** https://tip-calculator-appjs.vercel.app/
 
 ---
 
