@@ -1,0 +1,379 @@
+/* CSS Reset */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* 2. Add accessible line-height */
+  line-height: 1.5;
+  /* 3. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 5. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 6 remove  arrows in input[type = "number"] */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 7 remove  arrows in input[type = "number"] for Firefox */
+
+ input[type="number"] {
+  -moz-appearance: textfield;
+} 
+
+/* CSS variable */
+
+:root {
+  /* ## Colors */
+
+  /* ### Primary */
+
+  --primary-400: hsl(172, 67%, 45%);
+
+  /* ### Neutral */
+
+  --neutral-100: hsl(0, 100%, 100%);
+  --neutral-150: hsl(189, 47%, 97%);
+  --neutral-250: hsl(185, 41%, 84%);
+  --neutral-400: hsl(184, 14%, 56%);
+  --neutral-500: hsl(186, 14%, 43%);
+  --neutral-700: hsl(183, 79%, 24%);
+  --neutral-900: hsl(183, 100%, 15%);
+  --error-clr: hsl(14, 52%, 57%);
+
+  /* ## Typography */
+
+  --fw-bold: 700;
+}
+
+/* base styling */
+
+body {
+  font-family: "Space Mono", sans-serif;
+  background-color: var(--neutral-250);
+  min-height: 100vh;
+  color: var(--neutral-500);
+  font-weight: var(--fw-bold);
+  transition: background-color 0.3s ease;
+  display: grid;
+  grid-template-columns: minmax(100px, 850px);
+  place-content: center;
+}
+
+/* app-header styling */
+
+.app-header {
+  padding: 3.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* app-main */
+
+.app-main {
+  display: grid;
+  place-content: center;
+}
+
+/* calculator-app styling */
+
+.calculator-app {
+  border-radius: 24px 24px 0px 0px;
+  overflow: hidden;
+  background-color: var(--neutral-100);
+  box-shadow: 0px 10px 30px 5px hsla(186, 39%, 55%, 0.3);
+  padding: 2rem;
+  display: grid;
+  gap: 3rem;
+}
+
+/* calculator-inputs styling */
+.calculator-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+input {
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    outline 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.bill-section,
+.number-of-people {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+#people-input,
+#bill-input,
+.tip-custom-input {
+  background-color: var(--neutral-150);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.3rem 1rem;
+  text-align: right;
+  color: var(--neutral-900);
+}
+
+#bill-input {
+  margin-top: 0.5rem;
+  background-image: url(images/icon-dollar.svg);
+  background-repeat: no-repeat;
+  background-position: 15px center;
+}
+
+.tip-selection {
+  border: none;
+  position: relative;
+}
+
+.tip-selection h2 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.tip-options {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tip-option input[type="radio"] {
+  appearance: none;
+}
+
+.tip-option {
+  text-align: center;
+  padding: 0.3rem;
+  background-color: var(--neutral-900);
+  color: var(--neutral-100);
+  border-radius: 0.5rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tip-custom-input::placeholder {
+  color: var(--neutral-400);
+}
+
+/* Active tip option (JS controlled) */
+.tip-option.is-active {
+  background-color: var(--primary-400);
+  color: var(--neutral-900);
+  outline: 2px solid var(--primary-400);
+}
+
+/* hover */
+.tip-option:hover {
+  background-color: var(--neutral-250);
+  color: var(--neutral-900);
+}
+
+#people-input {
+  margin-top: 0.5rem;
+  background-image: url(images/icon-person.svg);
+  background-repeat: no-repeat;
+  background-position: 15px center;
+}
+
+.error-message {
+  font-size: 0.8rem;
+  color: var(--error-clr);
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.tip-error-message {
+  font-size: 0.8rem;
+  color: var(--error-clr);
+  position: absolute;
+  right: 0;
+  top: -24px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+/* Error states (JS controlled) */
+.has-error .error-message {
+  opacity: 1;
+}
+
+.has-error .tip-error-message {
+  opacity: 1;
+}
+
+/* Highlight invalid inputs */
+.has-error input[type="number"]:not(.tip-custom-input) {
+  outline: 2px solid var(--error-clr);
+}
+
+/* hover ,focus*/
+.tip-custom-input:hover {
+  background-color: var(--neutral-250);
+}
+
+input:focus-visible:not(input[type="radio"]) {
+  outline: 2px solid var(--primary-400);
+  outline-offset: 1px;
+}
+
+/* calculator-results  styling */
+
+.calculator-results {
+  padding: 2.5rem 1.2rem 1.2rem 1.2rem;
+  color: var(--neutral-100);
+  background-color: var(--neutral-900);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tip-result,
+.total-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tip-result-title,
+.total-result-title {
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.per-person-label {
+  font-size: 0.9rem;
+  color: var(--neutral-500);
+}
+
+.tip-per-person,
+.total-per-person {
+  font-size: clamp(2rem, 1.75rem + 0.667vw, 2.25rem);
+  color: var(--primary-400);
+}
+
+/* calculator-btns styling */
+
+.calculator-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.btn {
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--neutral-900);
+  background-color: var(--primary-400);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-reset {
+  background-color: var(--neutral-700);
+  cursor: not-allowed;
+}
+
+/* Reset button active state (JS controlled) */
+.btn-reset-active {
+  background-color: var(--primary-400);
+  cursor: pointer;
+}
+
+/* hover */
+.btn-calculate:hover {
+  background-color: var(--neutral-250);
+}
+
+.btn-reset-active:hover {
+  background-color: var(--neutral-250);
+}
+
+/* media queries */
+
+@media (width >= 580px) {
+  body {
+    padding: 0rem 3rem;
+  }
+  .tip-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 770px) {
+  body {
+    padding: 2rem 3rem;
+  }
+
+  .app-header {
+    padding-top: 0rem;
+  }
+  .calculator-app {
+    border-radius: 24px;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.3rem;
+    gap: 1rem;
+  }
+
+  .tip-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 990px) {
+  .calculator-app {
+    gap: 3rem;
+    padding: 2.5rem;
+  }
+
+  .tip-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tip-custom-input::placeholder {
+    text-align: center;
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS Style Sheet link -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- google font link -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Tip calculator app</title>
+
+</head>
+
+<body>
+  <!-- header -->
+
+  <header class="app-header">
+    <div class="app-header-logo">
+      <img src="images/logo.svg" alt="">
+    </div>
+  </header>
+
+  <!-- main -->
+
+  <main class="app-main">
+
+    <section class="calculator-app">
+      <form action="" novalidate>
+        <div class="calculator-inputs">
+          <div class="bill-section">
+            <label for="bill-input">Bill</label>
+            <input type="number" id="bill-input" name="bill-input" placeholder="0">
+            <span class="error-message" aria-hidden="true" role="alert"></span>
+          </div>
+
+          <fieldset class="tip-selection">
+            <legend>Select Tip %</legend>
+            <div class="tip-options">
+              <label class="tip-option">
+                <input type="radio" name="tip" value="5">
+                <span>5%</span>
+              </label>
+
+              <label class="tip-option">
+                <input type="radio" name="tip" value="10">
+                <span>10%</span>
+              </label>
+
+              <label class="tip-option">
+                <input type="radio" name="tip" value="15">
+                <span>15%</span>
+              </label>
+
+              <label class="tip-option">
+                <input type="radio" name="tip" value="25">
+                <span>25%</span>
+              </label>
+
+              <label class="tip-option">
+                <input type="radio" name="tip" value="50">
+                <span>50%</span>
+              </label>
+
+              <input type="number" name="custom-tip" class="tip-custom-input" placeholder="Custom">
+
+              <span class="tip-error-message" aria-hidden="true" role="alert"></span>
+            </div>
+          </fieldset>
+
+          <div class="number-of-people">
+            <label for="people-input">
+              Number of People
+            </label>
+            <input type="number" name="people-input" id="people-input" placeholder="0">
+            <span class="error-message" aria-hidden="true" role="alert"></span>
+          </div>
+
+        </div>
+      </form>
+
+      <div class="calculator-results">
+        <div class="tip-result">
+          <h2 class="tip-result-title">
+            Tip Amount
+            <span class="per-person-label"> / person </span>
+          </h2>
+          <span class="tip-per-person">$0.00</span>
+        </div>
+
+        <div class="total-result">
+          <h2 class="total-result-title">
+            Total
+            <span class="per-person-label">/ person</span>
+
+          </h2>
+          <span class="total-per-person">$0.00</span>
+        </div>
+
+        <div class="calculator-btns">
+          <button class="btn btn-calculate"> Calculate</button>
+          <button class="btn btn-reset" disabled> Reset</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- js -->
+  <script src="script.js"></script>
+
+
+</body>
+
+</html>
